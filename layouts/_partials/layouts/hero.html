@@ -1,0 +1,20 @@
+{{- /* HERO: full-width banner (gradient, or profile.cover image) with the
+       photo and details side by side; about + sections below. */ -}}
+{{- $cv := . }}{{ $p := $cv.profile }}
+{{- $style := "" }}
+{{- with $p.cover }}{{ with resources.Get . }}
+  {{- $bg := .Resize "1920x webp q80" }}
+  {{- $style = printf "--hero-image: url('%s')" $bg.RelPermalink }}
+{{- else }}{{ errorf "cv.yaml: cover %q not found in assets/" . }}{{ end }}{{ end }}
+<header class="hero{{ if $p.cover }} has-image{{ end }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
+  <div class="hero-inner">
+    {{ partial "profile/photo.html" (dict "p" $p "size" 200) }}
+    <div class="hero-details">
+      {{ partial "profile/details.html" $p }}
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  {{ partial "about.html" $cv.about }}
+  {{ partial "sections.html" $cv.sections }}
+</main>

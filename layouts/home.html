@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{- $cv := hugo.Data.cv }}
+{{- $layout := $cv.layout | default "centered" }}
+{{- $tpl := printf "layouts/%s.html" $layout }}
+{{- if templates.Exists (printf "_partials/%s" $tpl) }}
+  {{ partial $tpl $cv }}
+{{- else }}
+  {{ errorf "cv.yaml: unknown layout %q — use one of: centered, card, hero (files in themes/cv/layouts/_partials/layouts/)" $layout }}
+{{- end }}
+{{ end }}

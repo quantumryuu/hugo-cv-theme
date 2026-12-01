@@ -1,0 +1,6 @@
+{{- /* Usage: partial "icon.html" "name" — inlines assets/icons/name.svg */ -}}
+{{- with resources.Get (printf "icons/%s.svg" .) -}}
+<span class="icon" aria-hidden="true">{{ .Content | safeHTML }}</span>
+{{- else -}}
+{{- warnf "icon %q not found in assets/icons/" . -}}
+{{- end -}}

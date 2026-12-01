@@ -1,0 +1,25 @@
+{{- /* One CV section: { title, icon, items: [{ title, org, dates, icon?, muted?, bullets? }] } */ -}}
+{{- $section := . }}
+<section class="section">
+  <h2 class="section-title">{{ .title }}</h2>
+  <ol class="timeline">
+    {{- range .items }}
+    <li class="item{{ if .muted }} is-muted{{ end }}">
+      <div class="dot">{{ partial "icon.html" (.icon | default $section.icon | default "briefcase") }}</div>
+      <article class="card">
+        <div class="card-head">
+          <h3 class="card-title">{{ .title }}</h3>
+          {{- with .dates }}<span class="badge">{{ . }}</span>{{ end }}
+        </div>
+        {{- with .org }}<p class="card-org">{{ . }}</p>{{ end }}
+        {{- with .bullets }}
+        <ul class="bullets">
+          {{- range . }}<li>{{ . | markdownify }}</li>{{ end }}
+        </ul>
+        {{- end }}
+        {{- with .text }}<div class="prose">{{ . | markdownify }}</div>{{ end }}
+      </article>
+    </li>
+    {{- end }}
+  </ol>
+</section>

@@ -1,0 +1,22 @@
+{{- /* name, location, links and CV button. ctx: profile */ -}}
+{{- $p := . }}
+<h1 class="name">{{ $p.name }}</h1>
+{{- with $p.headline }}<p class="headline">{{ . }}</p>{{ end }}
+{{- with $p.location }}
+<p class="location">{{ partial "icon.html" "location-dot" }}<span>{{ . }}</span></p>
+{{- end }}
+{{- with $p.links }}
+<nav class="links" aria-label="Contact links">
+  {{- range . }}
+  <a href="{{ .url }}" title="{{ .label }}" aria-label="{{ .label | default .icon }}"
+     {{- if hasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>
+    {{ partial "icon.html" .icon }}
+  </a>
+  {{- end }}
+</nav>
+{{- end }}
+{{- with $p.cv }}
+<a class="btn" href="{{ . | relURL }}" download>
+  {{ partial "icon.html" "download" }}<span>{{ $p.cvLabel | default "Download CV" }}</span>
+</a>
+{{- end }}

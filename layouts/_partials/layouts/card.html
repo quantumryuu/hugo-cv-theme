@@ -1,0 +1,20 @@
+{{- /* CARD: profile + about in a card on the left (sticky on wide screens),
+       timeline sections on the right. Stacks on mobile. */ -}}
+{{- $cv := . }}
+<div class="wrap wrap-wide card-layout">
+  <aside class="profile-card">
+    <div class="profile">
+      {{ partial "profile/photo.html" (dict "p" $cv.profile "size" 160) }}
+      {{ partial "profile/details.html" $cv.profile }}
+    </div>
+    {{- with $cv.about }}
+    <div class="profile-about prose">
+      {{ with .title }}<h2 class="mini-title">{{ . }}</h2>{{ end }}
+      {{ .text | markdownify }}
+    </div>
+    {{- end }}
+  </aside>
+  <main class="card-main">
+    {{ partial "sections.html" $cv.sections }}
+  </main>
+</div>

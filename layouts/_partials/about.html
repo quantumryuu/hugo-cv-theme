@@ -1,0 +1,7 @@
+{{- /* ctx: about block from cv.yaml */ -}}
+{{- with . }}
+<section class="about">
+  {{ with .title }}<h2 class="section-title">{{ . }}</h2>{{ end }}
+  <div class="prose">{{ .text | markdownify }}</div>
+</section>
+{{- end }}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $cv := hugo.Data.cv }}
+  {{- $title := site.Title }}
+  {{- $desc := site.Params.description }}
+  <title>{{ $title }}</title>
+  {{- with $desc }}<meta name="description" content="{{ . }}">{{ end }}
+  <meta name="color-scheme" content="dark light">
+  {{- with site.Params.themeColor }}<meta name="theme-color" content="{{ . }}">{{ end }}
+  <link rel="canonical" href="{{ .Permalink }}">
+
+  {{- /* Open Graph / social preview */}}
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="{{ $title }}">
+  {{- with $desc }}<meta property="og:description" content="{{ . }}">{{ end }}
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{- with $cv.profile.photo }}{{ with resources.Get . }}
+  {{- $og := .Fill "600x600 Center q85 jpg" }}
+  <meta property="og:image" content="{{ $og.Permalink }}">
+  {{- end }}{{ end }}
+  <meta name="twitter:card" content="summary">
+
+  {{- if os.FileExists "static/favicon.ico" }}
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
+  {{- end }}
+  {{- if os.FileExists "static/favicon-32x32.png" }}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
+  {{- end }}
+  {{- if os.FileExists "static/favicon-16x16.png" }}
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
+  {{- end }}
+  {{- if os.FileExists "static/apple-touch-icon.png" }}
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+  {{- end }}
+  {{- if os.FileExists "static/site.webmanifest" }}
+  <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+  {{- end }}
+
+  {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body class="layout-{{ hugo.Data.cv.layout | default "centered" }}">
+  {{ block "main" . }}{{ end }}
+</body>
+</html>

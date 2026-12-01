@@ -1,0 +1,6 @@
+{{- /* ctx: dict "p" profile "size" px (display size) */ -}}
+{{- $p := .p }}{{ $size := .size | default 280 }}
+{{- with $p.photo }}{{ with resources.Get . }}
+  {{- $img := .Fill (printf "%dx%d Center q85 webp" (mul $size 2) (mul $size 2)) }}
+  <img class="avatar" src="{{ $img.RelPermalink }}" width="{{ $size }}" height="{{ $size }}" alt="{{ $p.name }}">
+{{- else }}{{ errorf "cv.yaml: photo %q not found in assets/" . }}{{ end }}{{ end }}

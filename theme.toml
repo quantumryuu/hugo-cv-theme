@@ -1,0 +1,12 @@
+name = "cv"
+license = "MIT"
+licenselink = "https://github.com/quantumryuu/hugo-cv-theme/blob/main/LICENSE"
+description = "A tiny single-page CV theme driven by one YAML file. No JavaScript, no build tools."
+homepage = "https://github.com/quantumryuu/hugo-cv-theme"
+tags = ["cv", "resume", "portfolio", "single-page", "minimal", "dark", "light"]
+features = ["data-driven", "multiple layouts", "image processing", "print styles"]
+min_version = "0.158.0"
+
+[author]
+  name = "QuantumRyuu"
+  homepage = "https://github.com/quantumryuu"

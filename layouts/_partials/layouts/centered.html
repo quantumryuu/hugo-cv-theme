@@ -1,0 +1,10 @@
+{{- /* CENTERED: photo, name and links centred on top, content below. */ -}}
+{{- $cv := . }}
+<main class="wrap">
+  <header class="profile">
+    {{ partial "profile/photo.html" (dict "p" $cv.profile "size" 280) }}
+    {{ partial "profile/details.html" $cv.profile }}
+  </header>
+  {{ partial "about.html" $cv.about }}
+  {{ partial "sections.html" $cv.sections }}
+</main>
