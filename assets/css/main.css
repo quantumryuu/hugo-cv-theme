@@ -270,12 +270,40 @@ h1, h2, h3 { color: var(--heading); line-height: 1.25; }
   .hero-details { align-items: flex-start; }
 }
 
-/* ---------- small screens ---------- */
-@media (max-width: 600px) {
-  .wrap { padding-top: 2.5rem; }
-  .name { font-size: 1.85rem; }
-  .card { padding: 1rem 1.1rem; }
-  .item { padding-left: 1.75rem; }
+/* ---------- small screens ----------
+   Phones: reclaim horizontal space (thinner timeline gutter, slimmer
+   cards and bullet indent) so text isn't squeezed into a narrow column. */
+@media (max-width: 640px) {
+  body { font-size: 0.95rem; line-height: 1.6; }
+  .wrap { padding: 2rem 1rem 3rem; }
+
+  .profile { gap: 0.75rem; margin-bottom: 2.5rem; }
+  .layout-centered .avatar { width: 180px; height: 180px; }
+  .name { font-size: 1.75rem; }
+  .links { gap: 1.25rem; }
+
+  .section, .about { margin-top: 2.5rem; }
+  .section-title { font-size: 1.45rem; margin-bottom: 1rem; }
+
+  .timeline { margin-left: 0.75rem; }
+  .item { padding-left: 1.25rem; margin-bottom: 1.25rem; }
+  .dot { left: -0.75rem; top: 0.95rem; width: 1.5rem; height: 1.5rem; font-size: 0.75rem; }
+  .card { padding: 0.9rem 1rem; box-shadow: none; }
+  .card-head { gap: 0.4rem 0.75rem; }
+  .card-title { font-size: 1.05rem; }
+  .card-org { font-size: 0.9rem; }
+  .bullets { margin-top: 0.6rem; padding-left: 1rem; }
+  .bullets li { margin: 0.3rem 0; }
+
+  .card-layout { gap: 1.5rem; }
+  .card-layout .profile-card { padding: 1.5rem 1.25rem; }
+  .card-layout .avatar { width: 140px; height: 140px; }
+  .profile-about { margin-top: 1.25rem; padding-top: 1.25rem; }
+
+  .hero { padding: 2.5rem 1rem 2rem; }
+  .hero-inner { gap: 1rem; }
+  .hero .avatar { width: 150px; height: 150px; }
+  .hero .name { font-size: 1.9rem; }
 }
 
 /* ---------- print ---------- */

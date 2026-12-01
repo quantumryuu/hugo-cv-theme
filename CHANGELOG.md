@@ -4,6 +4,10 @@ All notable changes to this theme. Sites following the `v1` branch receive every
 
 Format: `## vX.Y.Z — YYYY-MM-DD`, then what changed and, for breaking releases, what site owners must do.
 
+## v1.0.1 — 2026-12-01
+
+- Mobile (≤ 640px): much less cramped. Thinner timeline gutter and smaller icon dots, slimmer cards and bullet indent (about 25% more width for text), smaller photo and headings, tighter spacing in all three layouts.
+
 ## v1.0.0 — 2026-12-01
 
 First release.
